@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Alec Denby">
+  <meta name="description" content="Personal EDI toolkit for secondary math and physics (Canada) by Alec Denby: curated sources, classroom prompts, and four themed sections for equity in STEM.">
+  <title>EDI toolkit (math &amp; physics) | Alec Denby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #12081f;
+      --bg-panel: #1e1233;
+      --ink: #f4eeff;
+      --muted: #b9a8d9;
+      --neon-pink: #ff3cac;
+      --neon-cyan: #2ee6ff;
+      --neon-lime: #b8ff3c;
+      --neon-gold: #ffd447;
+      --shadow: #08030f;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Rubik, system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(255, 60, 172, 0.22), transparent 55%),
+        radial-gradient(ellipse 80% 50% at 100% 50%, rgba(46, 230, 255, 0.08), transparent 45%),
+        linear-gradient(180deg, #1a0f2e 0%, var(--bg-deep) 35%, #0d0618 100%);
+    }
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0.06;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.45) 2px,
+        rgba(0, 0, 0, 0.45) 4px
+      );
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 0.5rem 0.75rem;
+      background: var(--neon-cyan);
+      color: var(--shadow);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+    .site-shell { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1rem 1.1rem 6.5rem; }
+    .pixel-brand {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.62rem;
+      line-height: 1.8;
+      color: var(--neon-lime);
+      text-shadow: 0 0 12px rgba(184, 255, 60, 0.35), 2px 2px 0 var(--shadow);
+      letter-spacing: 0.04em;
+      margin: 0 0 0.75rem;
+    }
+    .title-block h1 {
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-weight: 800;
+      margin: 0 0 0.35rem;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 var(--shadow);
+    }
+    .title-block .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .title-block .tagline-aside {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 40rem;
+    }
+    .hud-card {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      background: linear-gradient(145deg, rgba(46, 230, 255, 0.08), rgba(255, 60, 172, 0.06));
+      border: 3px solid var(--neon-cyan);
+      border-radius: 4px;
+      box-shadow: 6px 6px 0 var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .xp-track {
+      margin-top: 0.85rem;
+      padding: 0.35rem 0.45rem;
+      background: var(--shadow);
+      border-radius: 4px;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+    }
+    .xp-track__label {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.45rem;
+      color: var(--neon-gold);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.06em;
+    }
+    .xp-bar {
+      display: flex;
+      gap: 4px;
+      height: 14px;
+    }
+    .xp-seg {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.4);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .xp-seg.is-lit {
+      background: linear-gradient(180deg, var(--neon-lime), #6bc24a);
+      box-shadow: 0 0 10px rgba(184, 255, 60, 0.55);
+    }
+    main { margin-top: 1rem; }
+    .level-panel { margin-top: 0.25rem; }
+    .level-panel[hidden] { display: none !important; }
+    .stage-banner {
+      display: inline-block;
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.5rem;
+      color: var(--bg-deep);
+      background: var(--neon-pink);
+      padding: 0.35rem 0.55rem;
+      margin-bottom: 0.5rem;
+      box-shadow: 3px 3px 0 var(--shadow);
+      letter-spacing: 0.08em;
+    }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 0.35rem;
+      color: var(--neon-cyan);
+      text-shadow: 2px 2px 0 var(--shadow);
+    }
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 1.2rem 0 0.4rem;
+      color: var(--neon-gold);
+    }
+    p { margin: 0.55rem 0; color: var(--ink); }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.1rem 0; align-items: center; }
+    .btn {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.55rem;
+      line-height: 1.4;
+      padding: 0.75rem 1rem;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+    .btn-primary {
+      color: var(--shadow);
+      background: linear-gradient(180deg, var(--neon-lime), #89e043);
+      border: 2px solid #dfff9a;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      color: var(--neon-cyan);
+      background: transparent;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 4px 4px 0 rgba(46, 230, 255, 0.25);
+    }
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(14, 8, 26, 0.92);
+      border-top: 3px solid var(--neon-pink);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+    }
+    .nav-bar .btn { padding: 0.6rem 0.85rem; }
+    .nav-bar .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+    .nav-progress {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.48rem;
+      color: var(--neon-gold);
+      text-align: center;
+      flex: 1 1 8rem;
+      line-height: 1.6;
+    }
+    .fade-in { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { animation: none; }
+      .xp-seg { transition: none; }
+      .stat-pill__fill { transition: none; }
+    }
+    .quest-box {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      background: rgba(8, 4, 18, 0.65);
+      border-left: 4px solid var(--neon-pink);
+      border-radius: 0 6px 6px 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .quest-box strong {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.48rem;
+      color: var(--neon-lime);
+      display: block;
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.05em;
+    }
+    .resource-list { display: flex; flex-direction: column; gap: 0.65rem; margin: 1rem 0 1.25rem; }
+    .resource-card {
+      background: var(--bg-panel);
+      border: 2px solid rgba(46, 230, 255, 0.35);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+    .resource-card:nth-child(even) { border-color: rgba(255, 60, 172, 0.4); }
+    .resource-card__toggle {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      border: none;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent);
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .resource-card__toggle:hover { background: rgba(46, 230, 255, 0.08); }
+    .resource-card__title { font-weight: 700; flex: 1 1 12rem; }
+    .resource-card__type {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .resource-card__body {
+      padding: 0 0.85rem 0.85rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+    .resource-card__body[hidden] { display: none; }
+    .resource-card__body a {
+      color: var(--neon-lime);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .resource-card__body a:hover { color: var(--neon-cyan); }
+    small.cite {
+      font-size: 0.78rem;
+      display: block;
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    hr.sep {
+      border: none;
+      border-top: 2px dashed rgba(255, 255, 255, 0.15);
+      margin: 1.5rem 0;
+    }
+    .loot-h3 {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.52rem;
+      color: var(--neon-pink);
+      letter-spacing: 0.06em;
+      margin: 1.25rem 0 0.5rem;
+    }
+    .game-frame {
+      position: relative;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem 0.15rem;
+      margin-top: 0.75rem;
+      background: rgba(0, 0, 0, 0.25);
+      box-shadow: inset 0 0 40px rgba(46, 230, 255, 0.04);
+    }
+    .game-frame::before,
+    .game-frame::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--neon-lime);
+      pointer-events: none;
+    }
+    .game-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .game-frame::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 0.65rem;
+      margin-top: 0.65rem;
+    }
+    @media (min-width: 420px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-pill {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.38rem;
+      line-height: 1.5;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .stat-pill__bar {
+      height: 8px;
+      margin-top: 0.25rem;
+      background: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .stat-pill__fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 8px rgba(46, 230, 255, 0.5);
+    }
+    .world-map {
+      margin-top: 0.75rem;
+    }
+    .world-map__label {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.48rem;
+      color: var(--neon-gold);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.08em;
+    }
+    .world-map__nodes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+    }
+    @media (max-width: 520px) {
+      .world-map__nodes { grid-template-columns: repeat(2, 1fr); }
+    }
+    .zone-btn {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.42rem;
+      line-height: 1.45;
+      padding: 0.55rem 0.35rem;
+      border: 2px solid var(--neon-cyan);
+      background: var(--bg-panel);
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--shadow);
+      transition: transform 0.1s ease, filter 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+      min-height: 4.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+    }
+    .zone-btn:hover:not(:disabled) {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow: 4px 5px 0 var(--shadow);
+    }
+    .zone-btn:active:not(:disabled) { transform: translate(1px, 1px); }
+    .zone-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.2);
+      filter: grayscale(0.5);
+    }
+    .zone-btn .zone-emoji { font-size: 1.15rem; line-height: 1; }
+    .zone-btn.is-current {
+      border-color: var(--neon-lime);
+      box-shadow: 0 0 12px rgba(184, 255, 60, 0.25), 3px 3px 0 var(--shadow);
+    }
+    .npc-box {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.85rem 0.75rem 1rem;
+      background: linear-gradient(135deg, #2a1a42, #1a1030);
+      border: 3px solid var(--neon-pink);
+      border-radius: 4px 12px 12px 12px;
+      position: relative;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+    .npc-box::before {
+      content: "?";
+      position: absolute;
+      left: -12px;
+      top: -12px;
+      width: 28px;
+      height: 28px;
+      background: var(--neon-gold);
+      color: var(--shadow);
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--shadow);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+    .npc-box__name {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.42rem;
+      color: var(--neon-cyan);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.06em;
+    }
+    .npc-box__text { margin: 0; font-size: 0.92rem; color: var(--ink); }
+    .npc-box__reroll {
+      margin-top: 0.5rem;
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.4rem;
+      padding: 0.35rem 0.5rem;
+      background: transparent;
+      border: 2px dashed var(--muted);
+      color: var(--neon-lime);
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    .npc-box__reroll:hover { border-style: solid; border-color: var(--neon-lime); }
+    .boss-alert {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.48rem;
+      color: var(--shadow);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--neon-gold),
+        var(--neon-gold) 8px,
+        #ff9a2e 8px,
+        #ff9a2e 16px
+      );
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      letter-spacing: 0.06em;
+      box-shadow: 3px 3px 0 var(--shadow);
+      animation: bossPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes bossPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.15); }
+    }
+    .stars { font-size: 0.75rem; letter-spacing: 0.15em; color: var(--neon-gold); }
+    .resource-card { position: relative; }
+    .resource-card::after {
+      content: attr(data-rarity);
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.35rem;
+      color: var(--neon-gold);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .resource-card:hover { filter: brightness(1.03); }
+    .resource-card:nth-child(3n)::after { color: var(--neon-pink); }
+    .float-bits {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .float-bits span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--neon-cyan);
+      opacity: 0.35;
+      animation: floatUp 12s linear infinite;
+      box-shadow: 0 0 6px var(--neon-cyan);
+    }
+    .float-bits span:nth-child(2n) { background: var(--neon-pink); box-shadow: 0 0 6px var(--neon-pink); animation-duration: 16s; animation-delay: -4s; }
+    .float-bits span:nth-child(3n) { background: var(--neon-lime); box-shadow: 0 0 6px var(--neon-lime); animation-duration: 19s; animation-delay: -7s; }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) translateX(0) scale(1); opacity: 0; }
+      8% { opacity: 0.4; }
+      92% { opacity: 0.35; }
+      100% { transform: translateY(-20vh) translateX(20px) scale(0.5); opacity: 0; }
+    }
+    .toast-zone {
+      position: fixed;
+      top: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: center;
+      pointer-events: none;
+      width: min(92vw, 22rem);
+    }
+    .toast {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.45rem;
+      line-height: 1.5;
+      color: var(--shadow);
+      background: var(--neon-lime);
+      padding: 0.55rem 0.75rem;
+      border: 3px solid var(--shadow);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+      text-align: center;
+      animation: toastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .nav-meta {
+      width: 100%;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 0.15rem;
+    }
+    .nav-coins {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.42rem;
+      color: var(--neon-gold);
+      white-space: nowrap;
+    }
+    .nav-bar__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      width: 100%;
+    }
+    .nav-bar__row--sub { justify-content: center; }
+    .main-shake { animation: screenShake 0.4s ease-out; }
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+    .kbd-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+    .kbd-hint kbd {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.55rem;
+      padding: 0.15rem 0.35rem;
+      border: 2px solid var(--neon-cyan);
+      border-radius: 2px;
+      color: var(--neon-cyan);
+    }
+    .creator-strip {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(135deg, rgba(255, 60, 172, 0.12), rgba(46, 230, 255, 0.08));
+      border: 2px dashed rgba(255, 212, 71, 0.45);
+      border-radius: 6px;
+      font-size: 0.93rem;
+    }
+    .creator-strip strong {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.42rem;
+      color: var(--neon-gold);
+      display: block;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.06em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .boss-alert { animation: none; }
+      .float-bits { display: none; }
+      .main-shake { animation: none; }
+      .toast { animation: none; }
+    }
+    #screen-landing {
+      position: relative;
+      overflow: hidden;
+    }
+    .sky-coins {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sky-coin {
+      position: absolute;
+      left: var(--coin-left, 12%);
+      bottom: 0;
+      width: 38px;
+      height: 38px;
+      margin-left: -19px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff4a8, var(--neon-gold) 45%, #c78f12);
+      border: 3px solid #5c4308;
+      box-shadow:
+        0 3px 0 #2d2204,
+        inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      pointer-events: auto;
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.5rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d2204;
+      user-select: none;
+      animation: floatCoinUp var(--float-dur, 14s) linear infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+    .sky-coin:hover {
+      filter: brightness(1.15) drop-shadow(0 0 8px rgba(255, 212, 71, 0.55));
+    }
+    .sky-coin:active {
+      filter: brightness(0.92);
+    }
+    .sky-coin:focus {
+      outline: none;
+    }
+    .sky-coin:focus-visible {
+      outline: 3px solid var(--neon-cyan);
+      outline-offset: 3px;
+    }
+    .sky-coin.is-popped {
+      pointer-events: none;
+      animation: coinPop 0.35s ease forwards !important;
+    }
+    @keyframes floatCoinUp {
+      0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+      6% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(-22vh) translateX(var(--end-x, 18px)) rotate(220deg); opacity: 0; }
+    }
+    @keyframes coinPop {
+      to {
+        opacity: 0;
+        transform: scale(1.6);
+      }
+    }
+    .landing-foreground {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .landing-foreground a,
+    .landing-foreground button {
+      pointer-events: auto;
+    }
+    .coin-hunt-hint {
+      margin: 0.75rem 0 0.25rem;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--neon-gold);
+      text-align: center;
+      border: 2px dashed rgba(255, 212, 71, 0.5);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .landing-coin-readout {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.42rem;
+      color: var(--neon-lime);
+      text-align: center;
+      margin: 0.35rem 0 0.5rem;
+      letter-spacing: 0.04em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sky-coin {
+        animation: none;
+        bottom: 8%;
+        opacity: 0.95;
+      }
+      .sky-coin.is-popped { animation: none; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="float-bits" aria-hidden="true">
+    <span style="left:8%;"></span><span style="left:18%;"></span><span style="left:33%;"></span><span style="left:47%;"></span>
+    <span style="left:61%;"></span><span style="left:74%;"></span><span style="left:88%;"></span><span style="left:95%;"></span>
+  </div>
+  <a class="skip-link" href="#main">Skip to main</a>
+  <div class="toast-zone" id="toast-zone" aria-live="polite"></div>
+  <div class="site-shell">
+    <header class="title-block">
+      <p class="pixel-brand">ALEC DENBY // ONTARIO TECH, FACULTY OF ED // SEC. MATH + PHYSICS</p>
+      <h1>EDI toolkit // math &amp; physics</h1>
+      <p class="tagline">A personal EDI toolkit for the secondary math and physics classroom in Canada: readings I trust, classroom tie-ins, and four themed sections so I can plan lessons and policy with the sources in front of me, not only in my head.</p>
+      <p class="tagline-aside">On the side I still ship small apps and learn how markets work in public, mostly through tiny launches and watching what people actually use. I am not picking one path over the other; both keep me honest about who gets served when something is "neutral" on the surface.</p>
+      <div class="hud-card" aria-hidden="false">
+        <div class="xp-track">
+          <div class="xp-track__label">PROGRESS (CLEAR SECTIONS TO FILL)</div>
+          <div class="xp-bar" id="xp-bar" role="presentation">
+            <div class="xp-seg" data-seg="0"></div>
+            <div class="xp-seg" data-seg="1"></div>
+            <div class="xp-seg" data-seg="2"></div>
+            <div class="xp-seg" data-seg="3"></div>
+          </div>
+        </div>
+        <div class="stat-grid" id="stat-grid" aria-label="Skill bars (tied to how far you have explored)">
+          <div class="stat-pill">
+            AWARENESS
+            <div class="stat-pill__bar"><div class="stat-pill__fill" id="stat-1" style="width:0%"></div></div>
+          </div>
+          <div class="stat-pill">
+            SYSTEMS READ
+            <div class="stat-pill__bar"><div class="stat-pill__fill" id="stat-2" style="width:0%"></div></div>
+          </div>
+          <div class="stat-pill">
+            STEM MOVES
+            <div class="stat-pill__bar"><div class="stat-pill__fill" id="stat-3" style="width:0%"></div></div>
+          </div>
+          <div class="stat-pill">
+            POLICY RAID
+            <div class="stat-pill__bar"><div class="stat-pill__fill" id="stat-4" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="game-frame">
+      <section id="screen-landing" class="level-panel fade-in" aria-label="Introduction" tabindex="-1">
+        <div class="sky-coins" id="sky-coins" aria-hidden="true"></div>
+        <div class="landing-foreground">
+        <span class="stage-banner">PRESS START</span>
+        <p class="coin-hunt-hint" id="coin-hunt-hint">Gold coins float up from the bottom (like the dots). Click them for +1 insight coin each. You always start at 0 here; grab at least one coin, then you can open the toolkit.</p>
+        <p class="landing-coin-readout" id="landing-coin-readout" aria-live="polite">INSIGHT COINS: 0</p>
+        <h2>Why I built this</h2>
+        <p>I am heading into secondary math and physics teaching in Canada. Listing what equity means is easy. Applying it in a real class is harder, because the room is fast, loud, and full of habits that feel "normal" until you slow them down. This toolkit is me trying to be deliberate about that: not performative guilt, not pretending I have it figured out, but stacking concrete moves (and readings I trust) so rigor is more reachable for more students when I am the one at the whiteboard or the lab bench.</p>
+        <p>Equality and equity are not the same thing, and I am not writing that like it is a gotcha. Equality can mean same worksheet, same deadline, same rule for everyone. Equity means I notice students walk in with different access to tutoring, sleep, safety, representation, and confidence, then I adjust what I can inside my lane (grouping, feedback, participation, assessment formats, how I respond to conflict). In the subjects I want to teach, speed and "smartness" get mixed up way too often, so kids get sorted early even when they could explain the concept if the task was structured differently.</p>
+        <div class="creator-strip">
+          <strong>USING THIS TOOLKIT</strong>
+          <p>Work through the four sections in order, or jump ahead once a section is unlocked. Open each card for the link, a short note on why it matters, and a classroom tie-in. The prompts in the boxes are meant for real lessons and department conversations.</p>
+        </div>
+        <p class="muted">Heads up: several sources match readings I cited in my intersecting identities essay for EDST (McIntosh, Cook-Sather, Jarry, Chapman, Wong, Ritchie, Tan, Suh, Yang). I kept extra STEM-specific items (PhET, Li and Singh PER, Canadian policy hubs) because this is my math and physics teaching kit, not only a theory recap.</p>
+        <div class="npc-box">
+          <div class="npc-box__name">COACH // NOTES TO FUTURE ME (MATH + PHYSICS YOU)</div>
+          <p class="npc-box__text" id="npc-tip">Loading wise-ish tip...</p>
+          <button type="button" class="npc-box__reroll" id="btn-npc-reroll">Reroll dialogue</button>
+        </div>
+        <div class="world-map">
+          <div class="world-map__label">JUMP TO A SECTION (UNLOCKS AS YOU GO)</div>
+          <div class="world-map__nodes" role="group" aria-label="Jump to unlocked section">
+            <button type="button" class="zone-btn" id="zone-1" data-go="1" disabled><span class="zone-emoji">1</span>IDENTITY<br>&amp; PRIVILEGE<br><span class="stars">*</span></button>
+            <button type="button" class="zone-btn" id="zone-2" data-go="2" disabled><span class="zone-emoji">2</span>SYSTEMS<br>&amp; BIAS<br><span class="stars">**</span></button>
+            <button type="button" class="zone-btn" id="zone-3" data-go="3" disabled><span class="zone-emoji">3</span>INCLUSIVE<br>STEM<br><span class="stars">***</span></button>
+            <button type="button" class="zone-btn" id="zone-4" data-go="4" disabled><span class="zone-emoji">4</span>POLICY<br>&amp; REPAIR<br><span class="stars">****</span></button>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-start" disabled aria-disabled="true" title="Click a rising gold coin from the bottom first">Begin (open toolkit)</button>
+        </div>
+        <p class="kbd-hint">Shortcut (optional): when you are in a section, press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> to jump to any section you already unlocked.</p>
+        </div>
+      </section>
+
+      <section id="screen-level-1" class="level-panel" hidden aria-label="Section 1, identity and privilege" tabindex="-1">
+        <span class="stage-banner">SECTION 01 / IDENTITY &amp; PRIVILEGE</span>
+        <p class="stars" aria-hidden="true">FOCUS: REFLECTION</p>
+        <h2>Identity, privilege, and the hidden "default"</h2>
+        <p class="muted" id="prog-1">Section 1 of 4</p>
+        <p>"Privilege operates most effectively when it feels invisible" (McIntosh, 1988). That line hits for me because it is not only about money; it is about who gets assumed competent before they prove it, who gets the benefit of the doubt in a lab group, and who feels like they belong in a subject that gets treated like a personality test.</p>
+        <p>When I am teaching, my job is not to fake a speech. It is to notice where status shows up (who talks first at the whiteboard, who gets called "naturally good at math," whose questions get brushed off as off topic). Then I swap in boring, repeatable moves that spread responsibility: private think time before hands go up, rotating roles, feedback that names reasoning instead of only speed.</p>
+        <div class="quest-box">
+          <strong>CLASSROOM PROMPT</strong>
+          Pick one lesson and mark every spot it rewards quick correctness as the main signal of intelligence. Then change one moment so strategy, representation, or explanation quality gets the spotlight instead.
+        </div>
+        <p class="loot-h3">SOURCES // TAP TO EXPAND</p>
+        <div class="resource-list">
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-mcintosh-btn" aria-controls="card-mcintosh-body">
+              <span class="resource-card__title">White Privilege: Unpacking the Invisible Knapsack (McIntosh, 1988)</span>
+              <span class="resource-card__type">Essay</span>
+            </button>
+            <div class="resource-card__body" id="card-mcintosh-body" hidden>
+              <p><a href="https://www.wcwonline.org/Resources-Initiatives/Tools-for-Racial-Equity/White-Privilege-Unpacking-the-Invisible-Knapsack-by-Peggy-McIntosh" target="_blank" rel="noopener noreferrer">Open the knapsack list (Wellesley Centers for Women)</a></p>
+              <p>McIntosh writes about advantages that hide in plain sight, the stuff you do not have to think about if it always works for you. It is a gateway reading, not the whole story, but it is useful if you need concrete examples instead of only abstract definitions.</p>
+              <p><strong>Classroom tie-in:</strong> Steal one or two list items and turn them into a private reflection prompt for yourself about math and physics norms (tutoring access, who gets encouraged into contests, who gets labeled "applied kid").</p>
+              <small class="cite">McIntosh, P. (1988). White privilege: Unpacking the invisible knapsack.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-wong-btn" aria-controls="card-wong-body">
+              <span class="resource-card__title">Canada needs an anti-Islamophobia education strategy (Wong, 2021)</span>
+              <span class="resource-card__type">News</span>
+            </button>
+            <div class="resource-card__body" id="card-wong-body" hidden>
+              <p><a href="https://www.cbc.ca/news/canada/toronto/peel-muslim-islamophobia-strategy-school-board-1.6726914" target="_blank" rel="noopener noreferrer">Read the CBC piece (Peel board strategy context)</a></p>
+              <p>This is the kind of article that reminds you schools are not neutral zones; policy and community pressure actually change what kids experience day to day. It connects to belonging, safety, and whose identity gets treated as "political" in the hallway and in the classroom.</p>
+              <p><strong>Classroom tie-in:</strong> When I am in a Canadian placement, I read this beside my board's equity page. I ask what I would actually do if a Muslim student reports a slur, and who I loop in, instead of only saying I am "chill with everyone."</p>
+              <small class="cite">Wong, K. (2021). This school board just became the 1st in Canada to adopt a strategy to fight Islamophobia. CBC News.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-learning-justice-btn" aria-controls="card-learning-justice-body">
+              <span class="resource-card__title">Learning for Justice classroom resources</span>
+              <span class="resource-card__type">Toolkit site</span>
+            </button>
+            <div class="resource-card__body" id="card-learning-justice-body" hidden>
+              <p><a href="https://www.learningforjustice.org/classroom-resources" target="_blank" rel="noopener noreferrer">Browse modules (Learning for Justice)</a></p>
+              <p>Modular stuff on identity, agreements, and community building. It is American org context, but the moves still translate if you adapt examples to your Canadian class and do not tokenize individual students as spokespeople for whole groups.</p>
+              <p><strong>Classroom tie-in:</strong> Borrow language for lab culture: how you want disagreement to sound during a physics argument, and what repair looks like after someone gets cut off.</p>
+              <small class="cite">Southern Poverty Law Center. (n.d.). Learning for Justice classroom resources.</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="screen-level-2" class="level-panel" hidden aria-label="Section 2, systems and bias" tabindex="-1">
+        <span class="stage-banner">SECTION 02 / SYSTEMS &amp; BIAS</span>
+        <p class="stars" aria-hidden="true">FOCUS: PATTERNS &amp; POLICY</p>
+        <h2>Systems, bias, and the stuff you can actually touch</h2>
+        <p class="muted" id="prog-2">Section 2 of 4</p>
+        <p>Systemic inequality is the boring part that still matters: streaming, who gets specialist teachers, busing to after school STEM, IEP support that exists on paper but not in the lab. I cannot fix the whole province from period three, but I can stop pretending outcomes are only about "effort" when I teach math or physics.</p>
+        <p>Bias shows up in the examples I pick, whose history counts as science, who gets wait time when they are stuck, and what I write on referrals. Race still organizes power even when people say they are "colour blind" (Jarry, 2019), and that shows up in STEM narratives too, not only in social studies.</p>
+        <div class="quest-box">
+          <strong>CLASSROOM PROMPT</strong>
+          Rewrite one assessment item so the context uses a real community asset (transit timing, local weather data, sports biomechanics) without turning it into a stereotype parade. Pilot it and watch who leans in.
+        </div>
+        <p class="loot-h3">SOURCES // TAP TO EXPAND</p>
+        <div class="resource-list">
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-cooksather-btn" aria-controls="card-cooksather-body">
+              <span class="resource-card__title">Creating brave spaces (Cook-Sather, 2016)</span>
+              <span class="resource-card__type">Article</span>
+            </button>
+            <div class="resource-card__body" id="card-cooksather-body" hidden>
+              <p><a href="http://repository.brynmawr.edu/tlthe/vol1/iss18/1" target="_blank" rel="noopener noreferrer">Open PDF / article (Bryn Mawr repository)</a></p>
+              <p>Cook-Sather writes about brave space as an alternative frame to pretending safety is automatic. Discomfort can be part of growth if the container is ethical; avoidance is not the same thing as care (Cook-Sather, 2016).</p>
+              <p><strong>Classroom tie-in:</strong> Pair this with student feedback loops. Anonymous exit tickets about "what made it hard to think today" are low lift, and they keep you from guessing wrong about who feels shut down in a noisy physics lab.</p>
+              <small class="cite">Cook-Sather, A. (2016). Creating brave spaces within and through student-faculty pedagogical partnerships. <em>Teaching and Learning Together in Higher Education</em>, 18.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-jarry-btn" aria-controls="card-jarry-body">
+              <span class="resource-card__title">Are you there, race? It's me, DNA (Jarry, 2019)</span>
+              <span class="resource-card__type">OSS article</span>
+            </button>
+            <div class="resource-card__body" id="card-jarry-body" hidden>
+              <p><a href="https://www.mcgill.ca/oss/article/health-general-science/are-you-there-race-its-me-dna" target="_blank" rel="noopener noreferrer">Read it (McGill Office for Science and Society)</a></p>
+              <p>Jarry unpacks how genetics talk gets misused in public conversation, and why "race science" vibes still sneak into how people justify inequality. For STEM teachers, it is useful when students (or adults) confuse correlation, ancestry tests, and social categories.</p>
+              <p><strong>Classroom tie-in:</strong> Use it as a "slow down and define terms" reading before a data unit. Have students separate biological claims from social claims, and name what each kind of claim can and cannot prove.</p>
+              <small class="cite">Jarry, J. L. (2019). Are you there, race? It's me, DNA. McGill Office for Science and Society.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-ritchie-btn" aria-controls="card-ritchie-body">
+              <span class="resource-card__title">Ways job applications discriminate (Ritchie, 2017)</span>
+              <span class="resource-card__type">Article</span>
+            </button>
+            <div class="resource-card__body" id="card-ritchie-body" hidden>
+              <p><a href="https://everydayfeminism.com/2017/07/jobs-discriminate-applicants/" target="_blank" rel="noopener noreferrer">Open article (Everyday Feminism)</a></p>
+              <p>Ritchie lists how postings filter people out in ways that look "neutral" (transportation rules, vague vibe requirements, inflated experience asks). It is not a math paper, but it trains your eye for the same pattern in school: rules that sound fair but land harder on some kids.</p>
+              <p><strong>Classroom tie-in:</strong> Translate one example into a class policy audit. Does your "optional" Saturday practice actually become required for team selection? Does your homework assume quiet space and internet at home?</p>
+              <small class="cite">Ritchie, R. (2017). 12+ ways job applications discriminate against applicants. Everyday Feminism.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-to-btn" aria-controls="card-to-body">
+              <span class="resource-card__title">Mathematics doesn't get a pass on racial justice reform (To, 2021)</span>
+              <span class="resource-card__type">Blog</span>
+            </button>
+            <div class="resource-card__body" id="card-to-body" hidden>
+              <p><a href="https://mrjasonto.com/2021/07/14/mathematics-doesnt-get-a-pass-on-racial-justice-reform/" target="_blank" rel="noopener noreferrer">Read Jason To's piece</a></p>
+              <p>To writes in the middle of Ontario's Grade 9 destreaming moment and the messy public fight about whether math curriculum should name power and racism. It is a Canadian anchor if you want language that is not American-imported buzzwords only.</p>
+              <p><strong>Classroom tie-in:</strong> Bring it to a department meeting about pathways. Ask whether "honours" labels and placement tests recreate streaming even when the course title says destreamed.</p>
+              <small class="cite">To, J. (2021, July 14). Mathematics doesn't get a pass on racial justice reform.</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="screen-level-3" class="level-panel" hidden aria-label="Section 3, inclusive STEM" tabindex="-1">
+        <span class="stage-banner">SECTION 03 / INCLUSIVE STEM</span>
+        <p class="stars" aria-hidden="true">FOCUS: CLASSROOM MOVES</p>
+        <h2>Inclusive STEM teaching (math + physics moves)</h2>
+        <p class="muted" id="prog-3">Section 3 of 4</p>
+        <p>This section is the core of how I want my math and physics rooms to run. I keep the rigor and remove dumb barriers: multiple representations in math, explicit lab roles in physics, language support for notation, and tasks where more than one person has to contribute for the group to succeed.</p>
+        <p>Representation is not only posters on the wall. Students need real moments where they are competent in public, get specific feedback, and argue about evidence without getting laughed at for a wrong step.</p>
+        <div class="quest-box">
+          <strong>CLASSROOM PROMPT</strong>
+          Try two minutes of private reasoning before anyone shares out loud. Track who volunteers for two weeks. If it is the same three people, change your cold call pattern on purpose.
+        </div>
+        <p class="loot-h3">SOURCES // TAP TO EXPAND</p>
+        <div class="resource-list">
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-suh-btn" aria-controls="card-suh-body">
+              <span class="resource-card__title">Age discrimination in the workplace hurts us all (Suh, 2021)</span>
+              <span class="resource-card__type">Journal article</span>
+            </button>
+            <div class="resource-card__body" id="card-suh-body" hidden>
+              <p><a href="https://doi.org/10.1038/s43587-020-00023-1" target="_blank" rel="noopener noreferrer">Open article (<em>Nature Aging</em> / DOI)</a></p>
+              <p>Suh argues age discrimination ripples beyond individual workers. It is not identical to high school streaming, but the pattern is familiar: people get sorted by a label, then institutions act like the label was earned.</p>
+              <p><strong>Classroom tie-in:</strong> Use it as a parallel case when students repeat myths like "older teachers cannot teach tech" or "young teachers cannot manage behavior." Name the stereotype, then return to evidence about instruction.</p>
+              <small class="cite">Suh, J. Y. (2021). Age discrimination in the workplace hurts us all. <em>Nature Aging</em>, 1(2), 156-157.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-tan-btn" aria-controls="card-tan-body">
+              <span class="resource-card__title">"Painful and difficult": a BIPOC woman's journey in medicine (Tan, 2021)</span>
+              <span class="resource-card__type">Feature story</span>
+            </button>
+            <div class="resource-card__body" id="card-tan-body" hidden>
+              <p><a href="https://healthydebate.ca/2021/03/topic/painful-difficult-journey/" target="_blank" rel="noopener noreferrer">Read the Healthy Debate feature</a></p>
+              <p>Dr. Amy Tan writes about racism, sexism, and institutional silence in medicine. It is not a physics lab story, but the dynamics map: coded expectations, punishment for pushing back, bystanders protecting comfort over safety.</p>
+              <p><strong>Classroom tie-in:</strong> Use it in a discussion about professionalism and ethics in STEM. Ask students what "professional" too often means when it is applied unevenly to different bodies and accents.</p>
+              <small class="cite">Tan, A. (2021, March 9). "Painful and difficult": A BIPOC woman's journey in medicine. Healthy Debate.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-chapman-btn" aria-controls="card-chapman-body">
+              <span class="resource-card__title">Anti-Asian racism then and now (Chapman, 2021)</span>
+              <span class="resource-card__type">The Conversation</span>
+            </button>
+            <div class="resource-card__body" id="card-chapman-body" hidden>
+              <p><a href="https://theconversation.com/writing-from-130-years-ago-shows-were-still-dealing-with-the-same-anti-asian-racism-158281" target="_blank" rel="noopener noreferrer">Read Chapman in <em>The Conversation</em></a></p>
+              <p>Chapman connects historical writing about anti-Asian racism to present headlines. It is a Canadian-relevant reminder that "science objectivity" does not magically erase racism in institutions; people still carry stereotypes into labs, hospitals, and classrooms.</p>
+              <p><strong>Classroom tie-in:</strong> Pair with a data ethics mini lesson. When someone jokes about COVID origins or treats Asian students like a monolith, you need a practiced response that protects dignity without making the targeted student do free emotional labor.</p>
+              <small class="cite">Chapman, M. (2021, March 23). Writing from 130 years ago shows we're still dealing with the same anti-Asian racism. The Conversation.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-liyang-btn" aria-controls="card-liyang-body">
+              <span class="resource-card__title">Belonging and self-efficacy in intro physics (Li, Yangqiuting, and Singh, 2021)</span>
+              <span class="resource-card__type">Research article</span>
+            </button>
+            <div class="resource-card__body" id="card-liyang-body" hidden>
+              <p><a href="https://doi.org/10.1103/PhysRevPhysEducRes.17.010143" target="_blank" rel="noopener noreferrer">Open the PER paper (DOI)</a></p>
+              <p>Big sample survey work on calculus-based intro physics. It shows gender gaps in self-efficacy and interest can grow across a course, and that perceived recognition and belonging matter a lot. That is a systems plus classroom climate story, not "some kids just do not like physics."</p>
+              <p><strong>Classroom tie-in:</strong> Add tiny recognition habits: name a specific good reasoning move in front of the class, rotate leadership roles in labs, and stop treating sarcasm like classroom spice.</p>
+              <small class="cite">Li, Y., &amp; Singh, C. (2021). Effect of gender, self-efficacy, and interest on perception of the learning environment and outcomes in calculus-based introductory physics courses. <em>Physical Review Physics Education Research</em>, 17(1), 010143.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-yang-star-btn" aria-controls="card-yang-star-body">
+              <span class="resource-card__title">Temp work on the pandemic front lines (Yang, 2021)</span>
+              <span class="resource-card__type">News feature</span>
+            </button>
+            <div class="resource-card__body" id="card-yang-star-body" hidden>
+              <p><a href="https://www.ourwindsor.ca/news/he-disinfected-subways-helped-disabled-adults-and-worked-as-a-psw-during-a-covid-19-outbreak/article_489f0ff2-ba40-5ae6-a22a-8fb61773fbc7.html" target="_blank" rel="noopener noreferrer">Open syndicated feature (originally reported in the <em>Toronto Star</em>)</a></p>
+              <p>Yang's piece follows a temp worker through high risk jobs during COVID, including disinfecting transit and PSW shifts. It is a concrete story about racialized labor, precarity, and who counts as "essential" when systems talk big.</p>
+              <p><strong>Classroom tie-in:</strong> In physics, connect to "essential work" energy, motion, and safety discussions without turning a person's life into a prop. Use it to ground a conversation about policy, risk, and who bears it.</p>
+              <small class="cite">Yang, J. (2021, March 20). He disinfected subways, helped disabled adults and worked as a PSW during a COVID-19 outbreak: What one temp worker wants you to know about life on the pandemic front lines. <em>Toronto Star</em>.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-phet-btn" aria-controls="card-phet-body">
+              <span class="resource-card__title">PhET simulations</span>
+              <span class="resource-card__type">Free sims</span>
+            </button>
+            <div class="resource-card__body" id="card-phet-body" hidden>
+              <p><a href="https://phet.colorado.edu/" target="_blank" rel="noopener noreferrer">Go to PhET</a></p>
+              <p>Free interactive sims for physics and more. They help when your school is short on gear, but only if you pair them with structured sense making, not only "go play on the chromebook."</p>
+              <p><strong>Classroom tie-in:</strong> Predict, observe, explain, with assigned roles (sketcher, narrator, skeptic). That keeps one kid from doing all the clicking while everyone else watches.</p>
+              <small class="cite">PhET Interactive Simulations, University of Colorado Boulder. (n.d.).</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="screen-level-4" class="level-panel" hidden aria-label="Section 4, policy and reconciliation" tabindex="-1">
+        <div class="boss-alert" role="presentation">FINAL SECTION // POLICY + REPAIR + RECONCILIATION</div>
+        <span class="stage-banner">SECTION 04 / POLICY &amp; RECONCILIATION</span>
+        <p class="stars" aria-hidden="true">FOCUS: SYSTEMS YOU INHERIT</p>
+        <h2>Policy, repair, and reconciliation</h2>
+        <p class="muted" id="prog-4">Section 4 of 4</p>
+        <p>This is where my reflection turns into systems: how I write a syllabus, how my department places students, how I email families, how I work with spec ed and ESL staff. In Canada, reconciliation is not a sticker. It means real curriculum choices, partnerships, and not faking Indigeneity for a cool lab photo.</p>
+        <p>I also need a boring plan for conflict: what I say when someone drops a slur, how accommodations stay private, and how I follow board policy without hiding behind it when a student needs backup.</p>
+        <div class="quest-box">
+          <strong>CLASSROOM PROMPT</strong>
+          Co-write a short "repair script" with your class for when someone gets dismissed during a STEM debate. Practice it once so it is rehearsed, not only on a poster no one reads.
+        </div>
+        <p class="loot-h3">SOURCES // TAP TO EXPAND</p>
+        <div class="resource-list">
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-fnesc-btn" aria-controls="card-fnesc-body">
+              <span class="resource-card__title">FNESC resources</span>
+              <span class="resource-card__type">First Nations curriculum</span>
+            </button>
+            <div class="resource-card__body" id="card-fnesc-body" hidden>
+              <p><a href="https://www.fnesc.ca/resources/" target="_blank" rel="noopener noreferrer">Browse FNESC</a></p>
+              <p>Resources developed with First Nations educators. Use them to privilege Indigenous authored materials and community partnerships instead of teacher-made "fake ceremony" activities.</p>
+              <p><strong>Classroom tie-in:</strong> Before you teach a "Indigenous STEM" day, check provenance, permission, and compensation. If it feels cheap, it probably is.</p>
+              <small class="cite">First Nations Education Steering Committee. (n.d.). Resources.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-cmec-btn" aria-controls="card-cmec-body">
+              <span class="resource-card__title">CMEC truth and reconciliation hub</span>
+              <span class="resource-card__type">Policy hub</span>
+            </button>
+            <div class="resource-card__body" id="card-cmec-body" hidden>
+              <p><a href="https://www.cmec.ca/Compendium/indigenous/truthandreconciliation/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Open CMEC compendium</a></p>
+              <p>Pan-Canadian links and framing. Useful when you want your class moves to connect to bigger commitments, not only a one off lesson for marks.</p>
+              <p><strong>Classroom tie-in:</strong> Pick one concrete change (text, assessment, guest, community connection) and write it down where you track your own teaching growth. Symbolic-only land acknowledgements without learning do not replace curriculum or relationships.</p>
+              <small class="cite">Council of Ministers of Education, Canada. (n.d.). Truth and reconciliation in education.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-per-informal-btn" aria-controls="card-per-informal-body">
+              <span class="resource-card__title">Informal physics programs and identity (Rethman et al., 2021)</span>
+              <span class="resource-card__type">Research article</span>
+            </button>
+            <div class="resource-card__body" id="card-per-informal-body" hidden>
+              <p><a href="https://doi.org/10.1103/PhysRevPhysEducRes.17.020110" target="_blank" rel="noopener noreferrer">Open PER paper (DOI)</a></p>
+              <p>Research on informal physics experiences and identity-ish outcomes. Handy if you run clubs or outreach and you want to be honest about who can even show up after school.</p>
+              <p><strong>Classroom tie-in:</strong> If your "optional" club costs money, rides, or social capital, it is not really optional. Adjust timing, partner with a community center, or bus a cohort.</p>
+              <small class="cite">Rethman, J. M., Fracchiolla, C., &amp; Hass, A. (2021). Impact of informal physics programs on university student development: Creating a physicist. <em>Physical Review Physics Education Research</em>, 17(2), 020110.</small>
+            </div>
+          </article>
+          <article class="resource-card">
+            <button type="button" class="resource-card__toggle" aria-expanded="false" id="card-ohrc-btn" aria-controls="card-ohrc-body">
+              <span class="resource-card__title">OHRC accessible education policy</span>
+              <span class="resource-card__type">Policy</span>
+            </button>
+            <div class="resource-card__body" id="card-ohrc-body" hidden>
+              <p><a href="http://www.ohrc.on.ca/en/policy-accessible-education-students-disabilities" target="_blank" rel="noopener noreferrer">Read the OHRC policy</a></p>
+              <p>Ontario grounded, but still useful language for duty to accommodate, barriers, and systemic responsibility. It helps when you are designing a practical exam that assumes fine motor precision for no reason.</p>
+              <p><strong>Classroom tie-in:</strong> Map task demands before the big lab test, then talk to learning services early. After the fail is the wrong time to discover the barrier was your format, not the student.</p>
+              <small class="cite">Ontario Human Rights Commission. (2018). <em>Policy on accessible education for students with disabilities</em>.</small>
+            </div>
+          </article>
+        </div>
+
+        <hr class="sep">
+        <span class="stage-banner">END OF THIS PASS</span>
+        <h2>Takeaways from the closing slides (right now)</h2>
+        <div class="creator-strip">
+          <strong>MY REFLECTION // SUPER SHORT</strong>
+          <p>What stuck from those last slides is not a new definition, it is the same push with sharper edges: equity is what I repeat in the room, not what I say once on day one. I am walking out with status on my mind (who looks "smart" in math and physics before they even finish a sentence), systems that look fair until you ask who pays in sleep, rides, or documentation, and reconciliation plus accessibility as design work that does not get a cute week and then disappear.</p>
+          <p>That lines up with how I think about side projects too: if I pretend a product is for "everyone" but only one kind of user survives onboarding, that is on me. Teaching and shipping are different jobs, but the habit is similar: name the default, then change a real lever.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btn-restart">Back to start</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="nav-bar" id="nav-bar" hidden aria-label="Toolkit navigation">
+    <div class="nav-bar__row">
+      <span class="nav-coins" id="nav-coins" aria-live="polite">INSIGHT COINS: 0</span>
+      <span class="nav-progress" id="nav-progress" aria-live="polite"></span>
+    </div>
+    <div class="nav-bar__row nav-bar__row--sub">
+      <button type="button" class="btn btn-ghost" id="btn-back">&lt; Previous section</button>
+      <button type="button" class="btn btn-primary" id="btn-next">Next section &gt;</button>
+    </div>
+    <p class="nav-meta" id="nav-flavor"></p>
+  </nav>
+
+  <script>
+    (function () {
+      var STORAGE_MAX = 'ediRunMaxStage';
+      var STORAGE_LOOT = 'ediRunOpenedLootIds';
+      var SESSION_SKY = 'ediSkyInsert';
+
+      var screens = [
+        { id: 'screen-landing', label: '', stage: 0, short: '' },
+        { id: 'screen-level-1', label: 'SECTION 01 / 04', stage: 1, short: 'IDENTITY' },
+        { id: 'screen-level-2', label: 'SECTION 02 / 04', stage: 2, short: 'SYSTEMS' },
+        { id: 'screen-level-3', label: 'SECTION 03 / 04', stage: 3, short: 'STEM' },
+        { id: 'screen-level-4', label: 'SECTION 04 / 04', stage: 4, short: 'POLICY' }
+      ];
+
+      var NPC_LINES = [
+        "If a rule sounds neutral, ask who it costs sleep, money, or rides. That is systems thinking, not being dramatic.",
+        "Cold call without think time mostly rewards the fast talkers. Try silent solo work first, then pairs, then whole class.",
+        "I will forget placement patterns if I do not write them down. One note per week beats one heroic essay at the end.",
+        "Belonging is not a poster. It is who gets interrupted, who gets eye contact when I explain a hard physics or math step, and who gets credit in public.",
+        "Discomfort is not automatically good (Cook-Sather, 2016). Ethical discomfort with a plan beats chaos cosplay.",
+        "If my only Indigenous content is a land acknowledgement and a worksheet I printed in five minutes, that is checkbox energy, not curriculum.",
+        "Sarcasm reads as power. Students already know who is allowed to laugh it off and who is not.",
+        "PhET without a task is just shiny procrastination. Give roles: predictor, clicker, skeptic, recorder.",
+        "A good lesson has a clear goal, visible success criteria, and feedback students can use. I rehearse those same habits when I plan.",
+        "One objective per day beats ten half finished tweaks. Pick the move you will actually repeat next week."
+      ];
+
+      var FLAVOR_LINES = [
+        "Bookmark the two sources you would actually hand a colleague.",
+        "If your department only talks pacing, sneak in one placement or bias question.",
+        "Hydrate. Equity work is long arc, not a single heroic lesson.",
+        "Microaggressions do not roll dice. They follow patterns. Prep a response.",
+        "Closed the tab and came back? That still counts as engaging with the material.",
+        "The cheesy framing is optional. The readings and classroom ties are not.",
+        "When in doubt, ask who gets quiet think time before anyone performs in front of the room."
+      ];
+
+      var RARITIES = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC'];
+
+      var index = 0;
+      var prevIndex = 0;
+      var maxUnlocked = parseInt(localStorage.getItem(STORAGE_MAX) || '0', 10) || 0;
+      var coins = 0;
+      var openedLoot = {};
+
+      try {
+        localStorage.removeItem('ediRunInsightCoins');
+      } catch (e) { /* ignore */ }
+
+      try {
+        JSON.parse(localStorage.getItem(STORAGE_LOOT) || '[]').forEach(function (id) { openedLoot[id] = true; });
+      } catch (e) { openedLoot = {}; }
+
+      var navBar = document.getElementById('nav-bar');
+      var btnStart = document.getElementById('btn-start');
+      var btnBack = document.getElementById('btn-back');
+      var btnNext = document.getElementById('btn-next');
+      var btnRestart = document.getElementById('btn-restart');
+      var navProgress = document.getElementById('nav-progress');
+      var navCoins = document.getElementById('nav-coins');
+      var navFlavor = document.getElementById('nav-flavor');
+      var xpBar = document.getElementById('xp-bar');
+      var mainEl = document.getElementById('main');
+      var toastZone = document.getElementById('toast-zone');
+      var npcTip = document.getElementById('npc-tip');
+      var btnNpcReroll = document.getElementById('btn-npc-reroll');
+      var skyCoinsEl = document.getElementById('sky-coins');
+      var coinHuntHint = document.getElementById('coin-hunt-hint');
+
+      function hasSkyInsert() {
+        try {
+          return sessionStorage.getItem(SESSION_SKY) === '1';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function setSkyInsert() {
+        try {
+          sessionStorage.setItem(SESSION_SKY, '1');
+        } catch (err) { /* ignore */ }
+      }
+
+      function updateLandingCoinReadout() {
+        var el = document.getElementById('landing-coin-readout');
+        if (el) el.textContent = 'INSIGHT COINS: ' + coins;
+      }
+
+      function updateStartCoinGate() {
+        var allowed = maxUnlocked >= 1 || hasSkyInsert();
+        if (btnStart) {
+          btnStart.disabled = !allowed;
+          btnStart.setAttribute('aria-disabled', allowed ? 'false' : 'true');
+          btnStart.title = allowed ? '' : 'Click a rising gold coin from the bottom first';
+        }
+        if (coinHuntHint) {
+          if (maxUnlocked >= 1) {
+            coinHuntHint.textContent = 'Tip: coins still rise from the bottom. Each click is +1 insight coin (counter resets to 0 each time you land here). Or jump straight into the toolkit.';
+          } else if (hasSkyInsert()) {
+            coinHuntHint.textContent = 'You can open the toolkit now, or keep catching rising coins for +1 each.';
+          } else {
+            coinHuntHint.textContent = 'Gold coins float up from the bottom. Click for +1 insight coin each. Counter starts at 0; grab at least one, then start.';
+          }
+        }
+      }
+
+      function spawnSkyCoins() {
+        if (!skyCoinsEl) return;
+        skyCoinsEl.innerHTML = '';
+        var count = 9;
+        for (var i = 0; i < count; i++) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sky-coin';
+          b.textContent = 'i';
+          b.setAttribute('aria-label', 'Collect rising insight coin plus one');
+          b.style.setProperty('--coin-left', (6 + Math.random() * 88) + '%');
+          b.style.setProperty('--float-dur', (11 + Math.random() * 10) + 's');
+          b.style.setProperty('--float-delay', (-Math.random() * 14) + 's');
+          b.style.setProperty('--end-x', (Math.random() * 50 - 25) + 'px');
+          skyCoinsEl.appendChild(b);
+        }
+      }
+
+      function onSkyCoinClick(e) {
+        var t = e.target.closest('.sky-coin');
+        if (!t || t.classList.contains('is-popped')) return;
+        t.classList.add('is-popped');
+        coins += 1;
+        setSkyInsert();
+        persist();
+        updateCoinsDisplay();
+        updateStartCoinGate();
+        showToast('+1 INSIGHT COIN');
+        setTimeout(function () {
+          if (t.parentNode) t.remove();
+        }, 380);
+      }
+
+      function getPanel(i) {
+        return document.getElementById(screens[i].id);
+      }
+
+      function persist() {
+        localStorage.setItem(STORAGE_MAX, String(maxUnlocked));
+        localStorage.setItem(STORAGE_LOOT, JSON.stringify(Object.keys(openedLoot)));
+      }
+
+      function showToast(msg) {
+        if (!toastZone) return;
+        var t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = msg;
+        toastZone.appendChild(t);
+        setTimeout(function () {
+          t.style.opacity = '0';
+          t.style.transition = 'opacity 0.35s ease';
+          setTimeout(function () { t.remove(); }, 400);
+        }, 2600);
+      }
+
+      function randomLine(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function setNpcTip() {
+        if (npcTip) npcTip.textContent = randomLine(NPC_LINES);
+      }
+
+      function updateCoinsDisplay() {
+        if (navCoins) navCoins.textContent = 'INSIGHT COINS: ' + coins;
+        updateLandingCoinReadout();
+      }
+
+      function updateXpBar(stage) {
+        if (!xpBar) return;
+        xpBar.querySelectorAll('.xp-seg').forEach(function (el, i) {
+          el.classList.toggle('is-lit', stage > i);
+        });
+      }
+
+      function updateStatBars() {
+        for (var s = 1; s <= 4; s++) {
+          var bar = document.getElementById('stat-' + s);
+          if (bar) bar.style.width = maxUnlocked >= s ? '100%' : '0%';
+        }
+      }
+
+      function updateZoneButtons() {
+        for (var z = 1; z <= 4; z++) {
+          var b = document.getElementById('zone-' + z);
+          if (!b) continue;
+          b.disabled = z > maxUnlocked;
+          b.classList.toggle('is-current', index === z);
+        }
+      }
+
+      function assignRarities() {
+        document.querySelectorAll('.resource-card').forEach(function (el, i) {
+          el.setAttribute('data-rarity', RARITIES[i % RARITIES.length]);
+        });
+      }
+
+      function maybeShake(forward) {
+        if (!mainEl || !forward) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        mainEl.classList.remove('main-shake');
+        void mainEl.offsetWidth;
+        mainEl.classList.add('main-shake');
+        setTimeout(function () { mainEl.classList.remove('main-shake'); }, 450);
+      }
+
+      function showScreen(i, opts) {
+        opts = opts || {};
+        prevIndex = index;
+        index = Math.max(0, Math.min(i, screens.length - 1));
+
+        if (index > 0) {
+          maxUnlocked = Math.max(maxUnlocked, index);
+          persist();
+        }
+
+        screens.forEach(function (_, j) {
+          var el = getPanel(j);
+          if (!el) return;
+          if (j === index) {
+            el.hidden = false;
+            el.classList.remove('fade-in');
+            void el.offsetWidth;
+            el.classList.add('fade-in');
+          } else {
+            el.hidden = true;
+          }
+        });
+
+        var onLanding = index === 0;
+        navBar.hidden = onLanding;
+        btnBack.disabled = index <= 1;
+        btnNext.disabled = index === 0 || index === screens.length - 1;
+
+        if (!onLanding) {
+          navProgress.textContent = screens[index].label + ' // ' + screens[index].short;
+        } else {
+          navProgress.textContent = '';
+        }
+
+        updateXpBar(screens[index].stage);
+        updateStatBars();
+        updateZoneButtons();
+
+        if (onLanding) {
+          coins = 0;
+          try {
+            sessionStorage.removeItem(SESSION_SKY);
+          } catch (e) { /* ignore */ }
+          updateCoinsDisplay();
+          spawnSkyCoins();
+          updateStartCoinGate();
+        } else {
+          updateCoinsDisplay();
+        }
+
+        var titleBase = 'EDI toolkit (math & physics) | Alec Denby';
+        document.title = onLanding ? titleBase : screens[index].label + ' | ' + titleBase;
+
+        if (opts.forward && index > prevIndex && index > 1) {
+          showToast('SECTION COMPLETE // KEEP GOING');
+          maybeShake(true);
+        }
+
+        if (!onLanding) {
+          getPanel(index).focus({ preventScroll: true });
+        }
+
+        persist();
+      }
+
+      assignRarities();
+      setNpcTip();
+      updateStatBars();
+      updateCoinsDisplay();
+      updateZoneButtons();
+
+      if (skyCoinsEl) {
+        skyCoinsEl.addEventListener('click', onSkyCoinClick);
+      }
+
+      btnStart.addEventListener('click', function () {
+        if (btnStart.disabled) return;
+        if (maxUnlocked < 1) maxUnlocked = 1;
+        persist();
+        updateZoneButtons();
+        updateStartCoinGate();
+        showToast('TOOLKIT OPEN // KEEP YOUR NOTES CLOSE');
+        showScreen(1, { forward: true });
+      });
+
+      btnBack.addEventListener('click', function () {
+        if (index > 1) {
+          if (navFlavor) navFlavor.textContent = '';
+          showScreen(index - 1);
+        }
+      });
+
+      btnNext.addEventListener('click', function () {
+        if (index < screens.length - 1) {
+          if (navFlavor) navFlavor.textContent = randomLine(FLAVOR_LINES);
+          showScreen(index + 1, { forward: true });
+        }
+      });
+
+      btnRestart.addEventListener('click', function () {
+        if (navFlavor) navFlavor.textContent = '';
+        showScreen(0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setNpcTip();
+        updateStartCoinGate();
+      });
+
+      if (btnNpcReroll) {
+        btnNpcReroll.addEventListener('click', function () {
+          setNpcTip();
+        });
+      }
+
+      for (var z = 1; z <= 4; z++) {
+        (function (zoneNum) {
+          var zb = document.getElementById('zone-' + zoneNum);
+          if (!zb) return;
+          zb.addEventListener('click', function () {
+            if (zb.disabled) return;
+            showScreen(zoneNum);
+          });
+        })(z);
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (navBar.hidden) return;
+        var k = e.key;
+        if (k < '1' || k > '4') return;
+        var n = parseInt(k, 10);
+        if (n <= maxUnlocked) {
+          e.preventDefault();
+          showScreen(n);
+        }
+      });
+
+      document.querySelectorAll('.resource-card__toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          var bodyId = btn.getAttribute('aria-controls');
+          var body = bodyId ? document.getElementById(bodyId) : null;
+          var willOpen = expanded;
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (body) body.hidden = expanded;
+
+          if (!expanded && body) {
+            var lid = btn.id;
+            if (!openedLoot[lid]) {
+              openedLoot[lid] = true;
+              coins += 12;
+              persist();
+              updateCoinsDisplay();
+              showToast('SOURCE OPENED // +12 INSIGHT COINS');
+            }
+          }
+        });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            btn.click();
+          }
+        });
+      });
+
+      showScreen(0);
+    })();
+  </script>
+</body>
+</html>
